@@ -1,0 +1,276 @@
+
+.hash-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 0 40px;
+  color: var(--text-primary);
+}
+
+.hash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.hash-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  margin-bottom: 12px;
+}
+
+.hash-header h1 {
+  font-size: 30px;
+  font-weight: 750;
+  margin: 0 0 8px;
+}
+
+.hash-header p,
+.hash-card-header p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin: 0;
+}
+
+.hash-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 16px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(234, 179, 8, 0.25);
+  background: rgba(234, 179, 8, 0.06);
+  border-radius: 12px;
+  color: #eab308;
+}
+
+.hash-warning strong {
+  font-size: 13px;
+}
+
+.hash-warning p {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hash-card,
+.hash-info {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.hash-card-header {
+  margin-bottom: 24px;
+}
+
+.hash-card-header h2,
+.hash-info h3 {
+  font-size: 17px;
+  margin: 0 0 7px;
+}
+
+.hash-card label {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+
+.hash-card select,
+.hash-card textarea {
+  width: 100%;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+}
+
+.hash-card select {
+  height: 44px;
+  padding: 0 12px;
+  margin-bottom: 23px;
+}
+
+.hash-card textarea {
+  display: block;
+  resize: vertical;
+  min-height: 150px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.hash-card select:focus,
+.hash-card textarea:focus {
+  border-color: var(--accent);
+}
+
+.hash-input-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hash-input-heading span {
+  color: var(--text-secondary);
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.hash-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.hash-actions button,
+.hash-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.hash-primary {
+  color: white;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.hash-primary:hover {
+  filter: brightness(1.1);
+}
+
+.hash-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hash-secondary,
+.hash-copy {
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+}
+
+.hash-secondary:hover,
+.hash-copy:hover {
+  border-color: var(--accent);
+}
+
+.hash-error {
+  color: #ef7777;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 12px;
+}
+
+.hash-result {
+  border-top: 1px solid var(--border);
+  margin-top: 25px;
+  padding-top: 22px;
+}
+
+.hash-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.hash-result-heading h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.hash-result-heading span,
+.hash-result-footer {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.hash-output {
+  padding: 17px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+}
+
+.hash-result-footer {
+  margin-top: 12px;
+}
+
+.hash-info h3 {
+  margin-bottom: 19px;
+}
+
+.hash-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hash-info-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 15px;
+}
+
+.hash-info-grid strong {
+  font-size: 13px;
+}
+
+.hash-info-grid span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .hash-header h1 {
+    font-size: 24px;
+  }
+
+  .hash-card,
+  .hash-info {
+    padding: 17px;
+  }
+
+  .hash-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hash-actions {
+    flex-direction: column;
+  }
+}

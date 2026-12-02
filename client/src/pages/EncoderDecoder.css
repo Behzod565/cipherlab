@@ -1,0 +1,191 @@
+
+.encoder-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.encoder-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.encoder-eyebrow {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.encoder-heading h2 {
+  margin: 9px 0;
+  font-size: 30px;
+}
+
+.encoder-heading h2 span {
+  color: #a78bfa;
+}
+
+.encoder-heading p {
+  margin: 0;
+  color: var(--text-muted, #9292a5);
+}
+
+.encoder-count {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.encoder-panel {
+  padding: 25px;
+  border: 1px solid var(--border-color, #303044);
+  border-radius: 14px;
+  background: var(--card-bg, #191927);
+}
+
+.encoder-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.encoder-controls label,
+.encoder-parameter,
+.encoder-text-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.encoder-controls label span,
+.encoder-parameter span,
+.encoder-text-panel > span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted, #a0a0b0);
+}
+
+.encoder-controls select,
+.encoder-parameter input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color, #38384d);
+  border-radius: 8px;
+  background: var(--input-bg, #11111d);
+  color: var(--text-color, #eeeeF5);
+  font: inherit;
+}
+
+.encoder-parameter {
+  margin-bottom: 20px;
+  max-width: 350px;
+}
+
+.encoder-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.encoder-text-panel textarea {
+  width: 100%;
+  min-height: 230px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid var(--border-color, #38384d);
+  border-radius: 9px;
+  outline: none;
+  background: var(--input-bg, #11111d);
+  color: var(--text-color, #eeeeF5);
+  font: 14px/1.6 monospace;
+}
+
+.encoder-text-panel textarea:focus,
+.encoder-controls select:focus,
+.encoder-parameter input:focus {
+  border-color: #8b5cf6;
+}
+
+.encoder-text-panel small {
+  color: var(--text-muted, #9292a5);
+  font-size: 11px;
+}
+
+.encoder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.encoder-actions button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.encoder-primary {
+  background: #7954dc;
+  color: white;
+}
+
+.encoder-secondary {
+  background: #29283b;
+  color: #c4b5fd;
+}
+
+.encoder-clear {
+  background: transparent;
+  border: 1px solid var(--border-color, #38384d) !important;
+  color: var(--text-color, #eeeeF5);
+}
+
+.encoder-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.encoder-error {
+  margin: 15px 0 0;
+  color: #f87171;
+  font-size: 13px;
+}
+
+.encoder-note {
+  color: var(--text-muted, #9292a5);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.encoder-note strong {
+  color: var(--text-color, #eeeeF5);
+}
+
+@media (max-width: 700px) {
+  .encoder-controls,
+  .encoder-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .encoder-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .encoder-panel {
+    padding: 16px;
+  }
+
+  .encoder-text-panel textarea {
+    min-height: 170px;
+  }
+}
