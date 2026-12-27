@@ -37,6 +37,7 @@ export default function AnalysisLab() {
   async function handleFileHash() {
     setFileHash('')
     setFileError('')
+    setCopyStatus('')
 
     if (!file) {
       setFileError('Select a file first.')
