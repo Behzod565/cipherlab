@@ -228,6 +228,9 @@ export default function AnalysisLab() {
               <div className="analysis-hash-output">
                 <span>SHA-256 digest</span>
                 <code>{fileHash}</code>
+                <button type="button" className="secondary-button" onClick={() => navigator.clipboard.writeText(fileHash)}>
+                  Copy SHA-256
+                </button>
                 <button type="button" className="secondary-button" onClick={downloadHash}>
                   Download checksum
                 </button>
