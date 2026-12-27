@@ -9,6 +9,8 @@ It combines classical ciphers, modern cryptographic operations, encoding utiliti
 ### 1. Overview
 A central dashboard providing access to CipherLab's cryptographic tools and features.
 
+![CipherLab Overview](screenshots/overview/overview.png)
+
 ### 2. Encoder & Decoder
 Encode and decode text using multiple formats and classical ciphers.
 
@@ -24,11 +26,7 @@ Encode and decode text using multiple formats and classical ciphers.
 - Vigenère Cipher
 - Morse Code
 
-![Encoder 1](screenshots/encoder/Screenshot%20From%202026-12-02%2016-16-49.png)
-
-![Encoder 2](screenshots/encoder/Screenshot%20From%202026-12-02%2016-16-56.png)
-
-![Encoder 3](screenshots/encoder/Screenshot%20From%202026-12-02%2016-17-05.png)
+![Encoder & Decoder](screenshots/encoder/encoder.png)
 
 ### 3. Encryption
 Encrypt text using modern authenticated encryption.
@@ -39,9 +37,7 @@ Encrypt text using modern authenticated encryption.
 - Cryptographically secure random salt and IV generation
 - Authenticated encryption
 
-![Encryption 1](screenshots/encryption/Screenshot%20From%202026-12-02%2016-17-21.png)
-
-![Encryption 2](screenshots/encryption/Screenshot%20From%202026-12-02%2016-17-31.png)
+![Encryption](screenshots/encryption/encryption.png)
 
 ### 4. Decryption
 Decrypt previously encrypted data using the corresponding password.
@@ -52,9 +48,12 @@ Decrypt previously encrypted data using the corresponding password.
 - Incorrect-password rejection
 - Unicode text support
 
-![Decryption](screenshots/decryption/Screenshot%20From%202026-12-02%2016-17-42.png)
+![Decryption](screenshots/decryption/decryption.png)
 
 ### 5. Hash Generator
+Generate cryptographic hashes from input text.
+
+![Hash Generator](screenshots/hash-generator/hash-generator.png)
 Generate cryptographic hashes from input text.
 
 ### 6. File Encryption
@@ -66,6 +65,8 @@ Encrypt and decrypt files while preserving their original contents.
 - File integrity protection
 - Filename metadata handling
 - Support for empty files
+
+![File Encryption](screenshots/file-encryption/file-encryption.png)
 
 ### 7. Benchmark Lab
 Evaluate the performance of cryptographic operations.
@@ -80,6 +81,8 @@ Evaluate the performance of cryptographic operations.
 - Performance visualizations
 
 Benchmark results depend on the hardware, browser, and execution environment.
+
+![Benchmark Lab](screenshots/benchmark/benchmark.png)
 
 ### 8. Analysis Lab
 A collection of tools for examining passwords, hashes, encodings, files, and random data.
@@ -113,21 +116,27 @@ A collection of tools for examining passwords, hashes, encodings, files, and ran
 - Byte-frequency analysis
 - Randomness visualization
 
+![Password Analyzer](screenshots/analysis/password-analyzer.png)
+
+![Hash Inspector](screenshots/analysis/hash-inspector.png)
+
+![Encoding Detector](screenshots/analysis/encoding-detector.png)
+
+![File Integrity](screenshots/analysis/file-integrity.png)
+
 Analysis results are educational indicators, not security certifications or guarantees.
 
 ### 9. Learn Cryptography
 Explore educational content about cryptography and related concepts.
 
-![Learn Cryptography 1](screenshots/learn-cybersecurity/Screenshot%20From%202026-12-02%2016-18-03.png)
+![Learn Cryptography](screenshots/learn-cybersecurity/learn-cryptography.png)
 
-![Learn Cryptography 2](screenshots/learn-cybersecurity/Screenshot%20From%202026-12-02%2016-18-06.png)
+![Cryptography Lesson](screenshots/learn-cybersecurity/lesson.png)
 
 ### 10. Settings
 Customize application preferences and appearance.
 
-![Settings 1](screenshots/settings/Screenshot%20From%202026-12-02%2016-18-14.png)
-
-![Settings 2](screenshots/settings/Screenshot%20From%202026-12-02%2016-18-17.png)
+![Settings](screenshots/settings/settings.png)
 
 ## 🛠️ Technologies
 
