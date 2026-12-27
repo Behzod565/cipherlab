@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import {
   Activity,
+  BarChart3,
   ArrowDownUp,
   ArrowRight,
   BookOpen,
@@ -30,6 +31,7 @@ import LearnCryptography from './pages/LearnCryptography'
 import SettingsPage from './pages/Settings'
 import BenchmarkPanel from './benchmark/components/BenchmarkPanel'
 import FileEncryptionLab from './files/FileEncryptionLab'
+import AnalysisLab from './analysis/AnalysisLab'
 
 type Page =
 
@@ -39,6 +41,7 @@ type Page =
   | 'Decryption'
   | 'Hash Generator'
   | 'Benchmark Lab'
+  | 'Analysis Lab'
   | 'File Encryption'
   | 'Learn'
   | 'Settings'
@@ -50,6 +53,7 @@ const navigation = [
   { label: 'Decryption', icon: FileKey },
   { label: 'Hash Generator', icon: Fingerprint },
   { label: 'Benchmark Lab', icon: Activity },
+  { label: 'Analysis Lab', icon: BarChart3 },
   { label: 'File Encryption', icon: FileKey },
 ]
 
@@ -283,6 +287,17 @@ function App() {
 
                 <button
                   className="tool-card"
+                  onClick={() => changePage('Analysis Lab')}
+                >
+                  <div className="tool-icon blue"><BarChart3 /></div>
+                  <span className="tool-tag">DATA ANALYSIS</span>
+                  <h3>Analysis Lab</h3>
+                  <p>Inspect hashes, encodings, file integrity and byte distributions.</p>
+                  <div className="tool-link">Explore tool <ArrowRight size={16} /></div>
+                </button>
+
+                <button
+                  className="tool-card"
                   onClick={() => changePage('Benchmark Lab')}
                 >
                   <div className="tool-icon purple"><Activity /></div>
@@ -362,6 +377,8 @@ function App() {
           <FileEncryptionLab />
         ) : page === 'Benchmark Lab' ? (
           <BenchmarkPanel />
+        ) : page === 'Analysis Lab' ? (
+          <AnalysisLab />
         ) : page === 'Learn' ? (
           <LearnCryptography />
         ) : page === 'Settings' ? (
