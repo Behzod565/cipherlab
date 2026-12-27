@@ -1,12 +1,18 @@
 # CipherLab 🔐
 
-**CipherLab** is a web-based cryptography and text encoding toolkit built with React and TypeScript.
+**CipherLab** is a web-based cryptography and security analysis toolkit built with React, TypeScript, and the Web Crypto API.
 
-It provides a collection of classical ciphers, modern encryption tools, text encoding methods, hash generation, and educational cryptography resources.
+It combines classical ciphers, modern cryptographic operations, encoding utilities, file encryption, performance benchmarking, and educational analysis tools in one interface.
 
 ## ✨ Features
 
-### 1. Encoder & Decoder
+### 1. Overview
+A central dashboard providing access to CipherLab's cryptographic tools and features.
+
+### 2. Encoder & Decoder
+Encode and decode text using multiple formats and classical ciphers.
+
+**Supported methods:**
 - Base64
 - Binary
 - Hexadecimal
@@ -24,40 +30,99 @@ It provides a collection of classical ciphers, modern encryption tools, text enc
 
 ![Encoder 3](screenshots/encoder/Screenshot%20From%202026-12-02%2016-17-05.png)
 
-### 2. Encryption
+### 3. Encryption
+Encrypt text using modern authenticated encryption.
 
+**Features:**
 - AES-256-GCM encryption
 - Password-based key derivation
-- Secure random salt and IV generation
+- Cryptographically secure random salt and IV generation
+- Authenticated encryption
 
 ![Encryption 1](screenshots/encryption/Screenshot%20From%202026-12-02%2016-17-21.png)
 
 ![Encryption 2](screenshots/encryption/Screenshot%20From%202026-12-02%2016-17-31.png)
 
-### 3. Decryption
+### 4. Decryption
+Decrypt previously encrypted data using the corresponding password.
 
-Decrypt previously encrypted text using the corresponding password and encrypted data.
+**Features:**
+- AES-256-GCM decryption
+- Authentication and integrity verification
+- Incorrect-password rejection
+- Unicode text support
 
 ![Decryption](screenshots/decryption/Screenshot%20From%202026-12-02%2016-17-42.png)
 
-### 4. Hash Generator
-
+### 5. Hash Generator
 Generate cryptographic hashes from input text.
 
-![Hash Generator 1](screenshots/hash-generator/Screenshot%20From%202026-12-02%2016-17-54.png)
+### 6. File Encryption
+Encrypt and decrypt files while preserving their original contents.
 
-![Hash Generator 2](screenshots/hash-generator/Screenshot%20From%202026-12-02%2016-17-57.png)
+**Features:**
+- File encryption and decryption
+- Password-based encryption
+- File integrity protection
+- Filename metadata handling
+- Support for empty files
 
-### 5. Learn Cryptography
+### 7. Benchmark Lab
+Evaluate the performance of cryptographic operations.
 
+**Features:**
+- AES-256-GCM encryption benchmarks
+- AES-256-GCM decryption benchmarks
+- SHA-256, SHA-384, and SHA-512 benchmarks
+- Random generation benchmarks
+- Execution-time measurements
+- Throughput calculations
+- Performance visualizations
+
+Benchmark results depend on the hardware, browser, and execution environment.
+
+### 8. Analysis Lab
+A collection of tools for examining passwords, hashes, encodings, files, and random data.
+
+**Tools:**
+
+**Password Analyzer**
+- Password length analysis
+- Character-group detection
+- Theoretical entropy estimation
+
+**Hash Inspector**
+- Hexadecimal hash inspection
+- Common hash-format identification by length
+
+**Encoding Detector**
+- Base64 detection
+- Hexadecimal detection
+- Binary detection
+- URL encoding detection
+
+**File Integrity**
+- SHA-256 file hashing
+- Copy hash to clipboard
+- Download checksum
+- File size validation
+- Clear selected file
+
+**Randomness Analyzer**
+- Shannon entropy calculation
+- Byte-frequency analysis
+- Randomness visualization
+
+Analysis results are educational indicators, not security certifications or guarantees.
+
+### 9. Learn Cryptography
 Explore educational content about cryptography and related concepts.
 
 ![Learn Cryptography 1](screenshots/learn-cybersecurity/Screenshot%20From%202026-12-02%2016-18-03.png)
 
 ![Learn Cryptography 2](screenshots/learn-cybersecurity/Screenshot%20From%202026-12-02%2016-18-06.png)
 
-### 6. Settings
-
+### 10. Settings
 Customize application preferences and appearance.
 
 ![Settings 1](screenshots/settings/Screenshot%20From%202026-12-02%2016-18-14.png)
@@ -66,11 +131,13 @@ Customize application preferences and appearance.
 
 ## 🛠️ Technologies
 
-- React
+- React 19
 - TypeScript
 - Vite
 - CSS
 - Web Crypto API
+- Vitest
+- ESLint
 
 ## 🚀 Getting Started
 
@@ -78,6 +145,7 @@ Customize application preferences and appearance.
 
 - Node.js
 - npm
+- Git
 
 ### Installation
 
@@ -107,6 +175,33 @@ npm run dev
 
 Open the local URL provided by Vite in your browser.
 
+## 🧪 Testing
+
+Run the automated test suite:
+
+```bash
+npm test
+```
+
+Build the production version:
+
+```bash
+npm run build
+```
+
+Run ESLint:
+
+```bash
+npm run lint
+```
+
+### Current Quality Checks
+
+- 108 automated tests passing
+- TypeScript compilation successful
+- Production build successful
+- ESLint checks passing
+
 ## 📁 Project Structure
 
 ```text
@@ -117,8 +212,13 @@ cipherlab/
 │   │   │   ├── classical/
 │   │   │   ├── encoding/
 │   │   │   └── encryption/
+│   │   ├── analysis/
+│   │   ├── benchmark/
+│   │   ├── files/
+│   │   ├── services/
 │   │   ├── pages/
 │   │   └── assets/
+│   ├── public/
 │   └── package.json
 ├── screenshots/
 │   ├── encoder/
@@ -127,8 +227,10 @@ cipherlab/
 │   ├── hash-generator/
 │   ├── learn-cybersecurity/
 │   └── settings/
+├── .github/
 ├── .gitignore
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
@@ -136,7 +238,15 @@ cipherlab/
 
 CipherLab uses the Web Crypto API for cryptographic operations.
 
-This project is intended for educational purposes. Users should independently evaluate security requirements before relying on any cryptographic implementation for sensitive data.
+Important considerations:
+
+- AES-GCM provides authenticated encryption.
+- Cryptographically secure random values are used for relevant cryptographic operations.
+- Incorrect passwords and modified encrypted data are rejected by the encryption implementation.
+- Password entropy estimates are theoretical and do not establish actual password security.
+- Benchmark results are performance measurements, not cryptographic security evaluations.
+
+**Disclaimer:** CipherLab is an educational and experimental project. It should not be treated as an independently audited cryptographic product or relied upon for sensitive production data without an appropriate security review.
 
 ## 👨‍💻 Author
 
@@ -144,6 +254,8 @@ This project is intended for educational purposes. Users should independently ev
 
 GitHub: [@Behzod565](https://github.com/Behzod565)
 
+Repository: [github.com/Behzod565/cipherlab](https://github.com/Behzod565/cipherlab)
+
 ## 📄 License
 
-No license has been added yet.
+No license has been added yet. All rights remain with the copyright holder unless a license is subsequently provided.
