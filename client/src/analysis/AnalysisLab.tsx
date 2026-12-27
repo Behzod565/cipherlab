@@ -25,6 +25,7 @@ export default function AnalysisLab() {
   const [file, setFile] = useState<File | null>(null)
   const [fileHash, setFileHash] = useState('')
   const [fileError, setFileError] = useState('')
+  const [copyStatus, setCopyStatus] = useState('')
   const [randomInput, setRandomInput] = useState('')
   const [randomResult, setRandomResult] = useState<ReturnType<typeof analyzeRandomness> | null>(null)
   const [randomError, setRandomError] = useState(false)
@@ -62,6 +63,15 @@ export default function AnalysisLab() {
       normalized.match(/.{2}/g)!.map((byte) => Number.parseInt(byte, 16)),
     )
     setRandomResult(analyzeRandomness(bytes))
+  }
+
+  async function handleCopyHash() {
+    try {
+      await navigator.clipboard.writeText(fileHash)
+      setCopyStatus('Copied!')
+    } catch {
+      setCopyStatus('Copy failed')
+    }
   }
 
   function downloadHash() {
@@ -228,8 +238,8 @@ export default function AnalysisLab() {
               <div className="analysis-hash-output">
                 <span>SHA-256 digest</span>
                 <code>{fileHash}</code>
-                <button type="button" className="secondary-button" onClick={() => navigator.clipboard.writeText(fileHash)}>
-                  Copy SHA-256
+                <button type="button" className="secondary-button" onClick={handleCopyHash}>
+                  {copyStatus || "Copy SHA-256"}
                 </button>
                 <button type="button" className="secondary-button" onClick={downloadHash}>
                   Download checksum
