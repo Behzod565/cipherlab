@@ -17,6 +17,8 @@ const tools: { id: Tool; label: string; description: string }[] = [
   { id: 'randomness', label: 'Randomness Analyzer', description: 'Inspect byte distribution and entropy.' },
 ]
 
+const MAX_FILE_SIZE = 100 * 1024 * 1024
+
 export default function AnalysisLab() {
   const [activeTool, setActiveTool] = useState<Tool>('password')
   const [password, setPassword] = useState('')
@@ -225,12 +227,23 @@ export default function AnalysisLab() {
               id="analysis-file"
               type="file"
               onChange={(event) => {
-                setFile(event.target.files?.[0] ?? null)
+                const selected = event.target.files?.[0] ?? null
                 setFileHash('')
                 setFileError('')
+                setCopyStatus('')
+
+                if (selected && selected.size > MAX_FILE_SIZE) {
+                  setFile(null)
+                  setFileError('File exceeds the 100 MiB limit. Choose a smaller file.')
+                  event.target.value = ''
+                  return
+                }
+
+                setFile(selected)
               }}
             />
-            {file && <p className="analysis-groups">Selected: {file.name} ({file.size.toLocaleString()} bytes)</p>}
+            <p className="analysis-note">Maximum file size: 100 MiB.</p>
+            {file && <p className="analysis-groups">Selected: {file.name} ({(file.size / (1024 * 1024)).toFixed(2)} MiB)</p>}
             <button type="button" className="primary-button" onClick={handleFileHash}>
               Calculate SHA-256
             </button>
