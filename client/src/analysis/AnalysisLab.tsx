@@ -243,7 +243,25 @@ export default function AnalysisLab() {
               }}
             />
             <p className="analysis-note">Maximum file size: 100 MiB.</p>
-            {file && <p className="analysis-groups">Selected: {file.name} ({(file.size / (1024 * 1024)).toFixed(2)} MiB)</p>}
+            {file && (
+              <div className="analysis-groups">
+                <span>Selected: {file.name} ({(file.size / (1024 * 1024)).toFixed(2)} MiB)</span>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => {
+                    setFile(null)
+                    setFileHash('')
+                    setFileError('')
+                    setCopyStatus('')
+                    const input = document.getElementById('analysis-file') as HTMLInputElement | null
+                    if (input) input.value = ''
+                  }}
+                >
+                  Clear file
+                </button>
+              </div>
+            )}
             <button type="button" className="primary-button" onClick={handleFileHash}>
               Calculate SHA-256
             </button>
