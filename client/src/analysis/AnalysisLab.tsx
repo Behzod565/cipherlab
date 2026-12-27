@@ -27,6 +27,7 @@ export default function AnalysisLab() {
   const [fileError, setFileError] = useState('')
   const [randomInput, setRandomInput] = useState('')
   const [randomResult, setRandomResult] = useState<ReturnType<typeof analyzeRandomness> | null>(null)
+  const [randomError, setRandomError] = useState(false)
 
   const passwordResult = analyzePassword(password)
   const hashResult = inspectHash(hashInput)
@@ -52,9 +53,11 @@ export default function AnalysisLab() {
     const normalized = randomInput.replace(/\s+/g, '')
     if (!normalized || !/^(?:[0-9a-fA-F]{2})+$/.test(normalized)) {
       setRandomResult(null)
+      setRandomError(true)
       return
     }
 
+    setRandomError(false)
     const bytes = new Uint8Array(
       normalized.match(/.{2}/g)!.map((byte) => Number.parseInt(byte, 16)),
     )
@@ -243,14 +246,18 @@ export default function AnalysisLab() {
             <textarea
               id="analysis-random"
               value={randomInput}
-              onChange={(event) => setRandomInput(event.target.value)}
+              onChange={(event) => {
+                setRandomInput(event.target.value)
+                setRandomResult(null)
+                setRandomError(false)
+              }}
               placeholder="Example: 00 01 02 03 04 05"
               rows={4}
             />
             <button type="button" className="primary-button" onClick={handleRandomness}>
               Analyze bytes
             </button>
-            {randomInput.trim() && !randomResult && (
+            {randomError && (
               <p className="analysis-error" role="alert">
                 Enter valid hexadecimal bytes in pairs, separated by optional spaces.
               </p>
