@@ -64,17 +64,20 @@ export default function Settings({
       preferences.compactMode,
     )
 
-    setSaved(true)
+  }, [preferences])
+
+  useEffect(() => {
+    if (!saved) return
 
     const timeout = window.setTimeout(() => setSaved(false), 1500)
-
     return () => window.clearTimeout(timeout)
-  }, [preferences])
+  }, [saved])
 
   function updatePreference<K extends keyof Preferences>(
     key: K,
     value: Preferences[K],
   ) {
+    setSaved(true)
     setPreferences((current) => ({
       ...current,
       [key]: value,
@@ -82,9 +85,10 @@ export default function Settings({
   }
 
   function resetPreferences() {
-  setPreferences(DEFAULT_PREFERENCES)
-  onThemeChange('dark')
-}
+    setSaved(true)
+    setPreferences(DEFAULT_PREFERENCES)
+    onThemeChange('dark')
+  }
 
   return (
     <div className="settings-page">

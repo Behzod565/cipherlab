@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import {
   encodeBase64, decodeBase64,
 } from '../algorithms/encoding/base64'
@@ -68,13 +68,13 @@ function EncoderDecoder() {
   const inputBytes = new TextEncoder().encode(input).length
   const outputBytes = new TextEncoder().encode(output).length
 
-  function resetResult() {
+  const resetResult = useCallback(() => {
     setOutput('')
     setError('')
     setCopied(false)
-  }
+  }, [])
 
-  function processText() {
+  const processText = useCallback(() => {
     resetResult()
 
     if (!input.trim()) {
@@ -139,7 +139,7 @@ function EncoderDecoder() {
         err instanceof Error ? err.message : 'Something went wrong.'
       )
     }
-  }
+  }, [algorithm, input, key, operation, resetResult, shift])
 
   useEffect(() => {
     function handleShortcut(event: KeyboardEvent) {
@@ -151,7 +151,7 @@ function EncoderDecoder() {
 
     window.addEventListener('keydown', handleShortcut)
     return () => window.removeEventListener('keydown', handleShortcut)
-  }, [input, algorithm, operation, shift, key])
+  }, [processText])
 
   async function copyOutput() {
     if (!output) return

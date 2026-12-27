@@ -28,6 +28,8 @@ import HashGenerator from './pages/HashGenerator'
 import Decryption from './pages/Decryption'
 import LearnCryptography from './pages/LearnCryptography'
 import SettingsPage from './pages/Settings'
+import BenchmarkPanel from './benchmark/components/BenchmarkPanel'
+import FileEncryptionLab from './files/FileEncryptionLab'
 
 type Page =
 
@@ -36,6 +38,8 @@ type Page =
   | 'Encryption'
   | 'Decryption'
   | 'Hash Generator'
+  | 'Benchmark Lab'
+  | 'File Encryption'
   | 'Learn'
   | 'Settings'
 
@@ -45,6 +49,8 @@ const navigation = [
   { label: 'Encryption', icon: LockKeyhole },
   { label: 'Decryption', icon: FileKey },
   { label: 'Hash Generator', icon: Fingerprint },
+  { label: 'Benchmark Lab', icon: Activity },
+  { label: 'File Encryption', icon: FileKey },
 ]
 
 function App() {
@@ -274,6 +280,17 @@ function App() {
                   <p>Generate SHA-256, SHA-384 and SHA-512 digests.</p>
                   <div className="tool-link">Explore tool <ArrowRight size={16} /></div>
                 </button>
+
+                <button
+                  className="tool-card"
+                  onClick={() => changePage('Benchmark Lab')}
+                >
+                  <div className="tool-icon purple"><Activity /></div>
+                  <span className="tool-tag">PERFORMANCE ANALYSIS</span>
+                  <h3>Benchmark Lab</h3>
+                  <p>Measure cryptographic performance and compare algorithms.</p>
+                  <div className="tool-link">Explore tool <ArrowRight size={16} /></div>
+                </button>
               </section>
 
               <section className="bottom-grid">
@@ -341,6 +358,10 @@ function App() {
           <HashGenerator />
         ) : page === 'Decryption' ? (
           <Decryption />
+        ) : page === 'File Encryption' ? (
+          <FileEncryptionLab />
+        ) : page === 'Benchmark Lab' ? (
+          <BenchmarkPanel />
         ) : page === 'Learn' ? (
           <LearnCryptography />
         ) : page === 'Settings' ? (

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "aes-256-gcm",
+    "name": "AES-256-GCM",
+    "category": "Symmetric encryption",
+    "keySize": 256,
+    "security": "Modern",
+    "authenticated": true,
+    "description": "Authenticated encryption providing confidentiality and integrity.",
+    "useCases": ["File encryption", "Secure messaging", "Data at rest"]
+  },
+  {
+    "id": "chacha20-poly1305",
+    "name": "ChaCha20-Poly1305",
+    "category": "Symmetric encryption",
+    "keySize": 256,
+    "security": "Modern",
+    "authenticated": true,
+    "description": "Authenticated encryption combining ChaCha20 and Poly1305.",
+    "useCases": ["TLS", "Mobile applications", "Secure communications"]
+  },
+  {
+    "id": "rsa-3072",
+    "name": "RSA-3072",
+    "category": "Asymmetric cryptography",
+    "keySize": 3072,
+    "security": "Modern",
+    "authenticated": false,
+    "description": "Public-key cryptosystem commonly used for key transport and signatures.",
+    "useCases": ["Digital signatures", "Key establishment"]
+  },
+  {
+    "id": "ed25519",
+    "name": "Ed25519",
+    "category": "Digital signatures",
+    "keySize": 256,
+    "security": "Modern",
+    "authenticated": false,
+    "description": "Efficient elliptic-curve digital signature scheme.",
+    "useCases": ["Software signing", "SSH authentication"]
+  },
+  {
+    "id": "sha-256",
+    "name": "SHA-256",
+    "category": "Hashing",
+    "keySize": 256,
+    "security": "Modern",
+    "authenticated": false,
+    "description": "Cryptographic hash function producing a 256-bit digest.",
+    "useCases": ["Integrity checks", "Digital signatures"]
+  },
+  {
+    "id": "argon2id",
+    "name": "Argon2id",
+    "category": "Password hashing",
+    "keySize": null,
+    "security": "Recommended",
+    "authenticated": false,
+    "description": "Memory-hard password hashing algorithm designed to resist brute-force attacks.",
+    "useCases": ["Password storage", "Credential protection"]
+  },
+  {
+    "id": "md5",
+    "name": "MD5",
+    "category": "Hashing",
+    "keySize": 128,
+    "security": "Deprecated",
+    "authenticated": false,
+    "description": "Legacy hash function vulnerable to collision attacks.",
+    "useCases": ["Legacy compatibility only"]
+  }
+]
